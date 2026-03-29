@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دبلومة تحليل البيانات باستخدام Excel و Power BI</title>
+    <!-- خطوط جوجل: تجوال -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- مكتبة الأيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* نظام الألوان مأخوذ من الشعار وتوجيهات العميل */
+            --primary: #a31832;
+            /* أحمر اللوجو */
+            --primary-dark: #7a0e23;
+            --primary-light: #e62f4e;
+            --white: #ffffff;
+            --light-bg: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 10px 15px -3px rgba(163, 24, 50, 0.1), 0 4px 6px -2px rgba(163, 24, 50, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(163, 24, 50, 0.15), 0 10px 10px -5px rgba(163, 24, 50, 0.04);
+            --shadow-glow: 0 0 25px rgba(163, 24, 50, 0.4);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 16px;
+            --border-radius-lg: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--white);
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(163, 24, 50, 0.05), transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(163, 24, 50, 0.05), transparent 40%);
+            background-size: 200% 200%;
+            animation: bg-pan-radial 15s ease-in-out infinite alternate;
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        @keyframes bg-pan-radial {
+            0% {
+                background-position: 0% 0%;
+            }
+
+            100% {
+                background-position: 100% 100%;
+            }
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 5%;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .logo img {
+            height: 60px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            color: var(--gray-800);
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(163, 24, 50, 0.3);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            z-index: -1;
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow);
+            color: var(--white);
+        }
+
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 5% 50px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: var(--white);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            text-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            margin-bottom: 10px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-title span {
+            color: #ffb7c5;
+            display: block;
+        }
+
+        .hero-description {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            max-width: 700px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* SVG Wave separator */
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            z-index: 2;
+        }
+
+        .wave svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 100px;
+        }
+
+        .wave .shape-fill {
+            fill: var(--light-bg);
+        }
+
+        /* Section Global */
+        .section {
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        /* Redesigned Premium Details Section */
+        #details {
+            position: relative;
+            background: transparent;
+            overflow: hidden;
+        }
+
+        .blob-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80vw;
+            height: 80vw;
+            max-width: 800px;
+            max-height: 800px;
+            background: radial-gradient(circle, rgba(163, 24, 50, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 0;
+            animation: float-blob 8s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes float-blob {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            100% {
+                transform: translate(-45%, -55%) scale(1.1);
+            }
+        }
+
+        .course-details-wrapper {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            z-index: 1;
+            perspective: 1000px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .premium-card {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle 150px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(163, 24, 50, 0.15), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .premium-card:hover::before {
+            opacity: 1;
+        }
+
+        .premium-card:hover {
+            transform: translateY(-15px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1.03);
+            box-shadow: 0 25px 50px rgba(163, 24, 50, 0.15), inset 0 0 0 1px rgba(163, 24, 50, 0.1);
+        }
+
+        .premium-icon-box {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 15px 30px rgba(163, 24, 50, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateZ(30px);
+        }
+
+        .premium-card:hover .premium-icon-box {
+            transform: translateZ(50px) rotateY(180deg);
+        }
+
+        .premium-icon-box i {
+            transition: transform 0.6s;
+        }
+
+        .premium-card:hover .premium-icon-box i {
+            transform: rotateY(-180deg);
+        }
+
+        .premium-content {
+            position: relative;
+            z-index: 1;
+            transform: translateZ(20px);
+        }
+
+        .premium-title {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--gray-900);
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .premium-card:hover .premium-title {
+            color: var(--primary);
+        }
+
+        .premium-desc {
+            color: var(--text-main);
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .premium-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(163, 24, 50, 0.05);
+            border: 1px solid rgba(163, 24, 50, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .premium-card:hover .premium-badge {
+            background: var(--primary);
+            color: var(--white);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(163, 24, 50, 0.2);
+        }
+
+        /* Curriculum Section - Modern Animated Layout */
+        .curriculum-section {
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .curriculum-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(163, 24, 50, 0.05), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .tracks-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .track-card {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+            position: relative;
+            transition: var(--transition);
+            border: 1px solid var(--gray-200);
+            border-right: 6px solid var(--primary);
+            /* Image has red border on right */
+            transform: perspective(1000px) rotateX(0) rotateY(0);
+        }
+
+        .track-card:hover {
+            box-shadow: 0 25px 45px rgba(163, 24, 50, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .track-header {
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            border-bottom: 1px dashed var(--gray-200);
+        }
+
+        .track-header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .track-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(163, 24, 50, 0.1);
+            line-height: 1;
+        }
+
+        .track-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .track-icon {
+            font-size: 3rem;
+            color: #217346;
+            /* Excel green by default, will override for Power BI */
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .powerbi-icon {
+            color: #F2C811;
+            /* Power BI yellow/gold */
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .track-body {
+            padding: 30px 40px 40px;
+            background: rgba(248, 250, 252, 0.5);
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+        }
+
+        .curriculum-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .curriculum-list li {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 20px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            padding: 20px 25px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+
+        .curriculum-list li::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            transform-origin: bottom;
+        }
+
+        .curriculum-list li:hover {
+            transform: translateX(-15px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(163, 24, 50, 0.06);
+            border-color: rgba(163, 24, 50, 0.1);
+        }
+
+        .curriculum-list li:hover::before {
+            transform: scaleY(1);
+        }
+
+        .curriculum-list li i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            background: rgba(163, 24, 50, 0.1);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: transform 0.5s ease, background 0.3s ease, color 0.3s ease;
+        }
+
+        .curriculum-list li:hover i {
+            transform: rotate(360deg) scale(1.1);
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Redesigned Pricing Section - Ticket Style */
+        .pricing-section {
+            background: transparent;
+            color: var(--gray-900);
+            padding: 120px 5%;
+            position: relative;
+        }
+
+        .pricing-section .section-title {
+            color: var(--gray-900);
+        }
+
+        .pricing-section .section-title::after {
+            background: var(--primary);
+        }
+
+        .ticket-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            background: var(--white);
+            border-radius: 20px;
+            display: flex;
+            color: var(--gray-900);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            transform-origin: center;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1;
+        }
+
+        .ticket-wrapper:hover {
+            transform: scale(1.02) translateY(-10px);
+        }
+
+        .ticket-right {
+            padding: 50px 40px;
+            flex: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ticket-divider {
+            width: 2px;
+            background-image: linear-gradient(to bottom, var(--gray-200) 50%, transparent 50%);
+            background-size: 2px 20px;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .ticket-cutout {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: var(--gray-800);
+            border-radius: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .ticket-top {
+            top: -20px;
+        }
+
+        .ticket-bottom {
+            bottom: -20px;
+        }
+
+        .ticket-left {
+            padding: 50px 40px;
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .price-badge {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(163, 24, 50, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .price-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .discount-box {
+            background: rgba(163, 24, 50, 0.05);
+            border: 2px dashed var(--primary-light);
+            padding: 12px 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            font-weight: 800;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+        }
+
+        .price-original {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .price-amount {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 5px;
+            text-shadow: 0 5px 15px rgba(163, 24, 50, 0.1);
+        }
+
+        .price-currency {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .after-discount-text {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .features-list {
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .features-list li i {
+            color: #10b981;
+            font-size: 1.4rem;
+            background: rgba(16, 185, 129, 0.1);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .seats-left {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            background: rgba(163, 24, 50, 0.08);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(163, 24, 50, 0.1);
+        }
+
+        .ticket-btn {
+            width: 100%;
+            justify-content: center;
+            padding: 18px;
+            font-size: 1.3rem;
+            border-radius: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .ticket-wrapper {
+                flex-direction: column;
+            }
+
+            .ticket-divider {
+                width: auto;
+                height: 2px;
+                background-image: linear-gradient(to right, var(--gray-200) 50%, transparent 50%);
+                background-size: 20px 2px;
+                margin: 0 30px;
+            }
+
+            .ticket-cutout {
+                left: -20px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            .ticket-top {
+                left: -20px;
+                top: auto;
+                bottom: auto;
+            }
+
+            .ticket-bottom {
+                left: auto;
+                right: -20px;
+                top: auto;
+                bottom: auto;
+            }
+
+            .ticket-right,
+            .ticket-left {
+                padding: 40px 25px;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--white);
+            padding: 60px 5% 20px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--gray-800);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            color: var(--text-muted);
+            border-top: 1px solid var(--gray-200);
+            padding-top: 20px;
+            font-weight: 500;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(163, 24, 50, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(163, 24, 50, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(163, 24, 50, 0);
+            }
+        }
+
+        /* Scroll Reveal Utility Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                /* For simplicity, normally we add a hamburger menu */
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-description {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .pricing-card-wrapper::after {
+                display: none;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #1ebd57;
+            transform: scale(1.15) rotate(-5deg);
+            color: #FFF;
+        }
+
+        .whatsapp-float::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            border: 2px solid #25d366;
+            animation: pulse-wa 2s infinite;
+            z-index: -1;
+        }
+
+        @keyframes pulse-wa {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <!-- مسار لوجو الشركة -->
+            <img src="logo.png" alt="DataQ Learning Logo" onerror="this.style.display='none'">
+            DataQ Learning
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero">الرئيسية</a></li>
+            <li><a href="#details">تفاصيل الدورة</a></li>
+            <li><a href="#curriculum">المحتوى التعليمي</a></li>
+            <li><a href="#pricing">الأسعار</a></li>
+        </ul>
+        <a href="#pricing" class="btn-primary">
+            احجز الآن <i class="fa-solid fa-arrow-left"></i>
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <canvas id="particles"></canvas>
+        <div class="hero-content">
+            <div class="hero-subtitle">استثمار في مستقبلك المهني</div>
+            <h1 class="hero-title">دبلومة تحليل البيانات باستخدام <span>Excel و Power BI</span></h1>
+            <p class="hero-description">
+                ابدأ رحلتك نحو احتراف Data Mastery وتأهل لسوق العمل من خلال تدريب عملي مكثف يغطي كافة المهارات المطلوبة
+                في Excel و Power BI.
+            </p>
+            <div class="hero-buttons">
+                <a href="#pricing" class="btn-primary">
+                    احجز مكانك الآن <i class="fa-solid fa-rocket"></i>
+                </a>
+                <a href="#curriculum" class="btn-secondary">
+                    تصفح المحتوى التعليمي <i class="fa-solid fa-book-open"></i>
+                </a>
+            </div>
+        </div>
+        <!-- Wave curve -->
+        <div class="wave">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
+                preserveAspectRatio="none">
+                <path
+                    d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,121.34,199.5,110.1,241.6,103.25,283.47,81.33,321.39,56.44Z"
+                    class="shape-fill"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Pricing Section - Ticket Style Redesign -->
+    <section class="section pricing-section" id="pricing">
+        <div class="section-header reveal">
+            <h2 class="section-title">استثمر في نفسك</h2>
+            <p class="section-subtitle">سعر استثنائي لفرصة لن تتكرر</p>
+        </div>
+
+        <div class="ticket-wrapper reveal">
+            <div class="ticket-cutout ticket-top"></div>
+            <div class="ticket-cutout ticket-bottom"></div>
+
+            <div class="ticket-right">
+                <div class="price-badge">عرض خاص للدفعة الحالية</div>
+                <h3 class="price-title">السعر الكامل للبرنامج</h3>
+
+                <div class="discount-box">
+                    خصم 80% لوزارة الشباب والرياضة
+                </div>
+
+                <div class="price-original">السعر الأصلي: 4,750 ج.م</div>
+
+                <div class="price-amount">
+                    950 <span class="price-currency">ج.م</span>
+                </div>
+                <p class="after-discount-text">السعر بعد الخصم</p>
+            </div>
+
+            <div class="ticket-divider"></div>
+
+            <div class="ticket-left">
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-circle-check"></i> تدريب أونلاين مكثف</li>
+                    <li><i class="fa-solid fa-circle-check"></i> محتوى شامل لـ Excel و Power BI</li>
+                    <li><i class="fa-solid fa-circle-check"></i> شهادة معتمدة</li>
+                    <li><i class="fa-solid fa-circle-check"></i> مشروع تخرج عملي</li>
+                    <li><i class="fa-solid fa-circle-check"></i> دعم فني ومتابعة مستمرة</li>
+                </ul>
+
+                <div class="seats-left">
+                    <i class="fa-solid fa-hourglass-half"></i> أماكن محدودة جداً!
+                </div>
+
+                <a href="#" class="btn-primary ticket-btn">
+                    احجز مكانك الآن <i class="fa-solid fa-cart-shopping"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Details Section - Redesigned 3D Glassmorphism -->
+    <section class="section" id="details">
+        <div class="blob-bg"></div>
+        <div class="course-details-wrapper">
+            <div class="section-header reveal">
+                <h2 class="section-title">تفاصيل الدورة</h2>
+                <p class="section-subtitle">كل ما تحتاج معرفته عن دبلومة تحليل البيانات</p>
+            </div>
+
+            <div class="cards-container">
+
+                <div class="premium-card reveal reveal-delay-1">
+                    <div class="premium-icon-box"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="premium-content">
+                        <h3 class="premium-title">المتطلبات التقنية</h3>
+                        <p class="premium-desc">الحد الأدنى للالتحاق بالدبلومة</p>
+                        <div class="premium-badge"><i class="fa-solid fa-check-circle"></i> لابتوب + معرفة أساسية</div>
+                    </div>
+                </div>
+
+                <div class="premium-card reveal reveal-delay-2">
+                    <div class="premium-icon-box"><i class="fa-solid fa-user-graduate"></i></div>
+                    <div class="premium-content">
+                        <h3 class="premium-title">العمر</h3>
+                        <p class="premium-desc">الفئة العمرية المسموح لها بالالتحاق</p>
+                        <div class="premium-badge"><i class="fa-solid fa-user-check"></i> من 18 إلى 45 سنة</div>
+                    </div>
+                </div>
+
+                <div class="premium-card reveal reveal-delay-3">
+                    <div class="premium-icon-box"><i class="fa-solid fa-house-laptop"></i></div>
+                    <div class="premium-content">
+                        <h3 class="premium-title">التدريب الأونلاين</h3>
+                        <p class="premium-desc">الجدول الزمني للمحاضرات التفاعلية</p>
+                        <div class="premium-badge"><i class="fa-regular fa-clock"></i> الاثنين والخميس 8:00 مساءً</div>
+                    </div>
+                </div>
+
+                <div class="premium-card reveal reveal-delay-1">
+                    <div class="premium-icon-box"><i class="fa-solid fa-briefcase"></i></div>
+                    <div class="premium-content">
+                        <h3 class="premium-title">الخبرة</h3>
+                        <p class="premium-desc">المستوى المطلوب للبدء والمشاركة</p>
+                        <div class="premium-badge"><i class="fa-solid fa-star"></i> لا تتطلب خبرات سابقة</div>
+                    </div>
+                </div>
+
+                <div class="premium-card reveal reveal-delay-2">
+                    <div class="premium-icon-box"><i class="fa-regular fa-calendar-check"></i></div>
+                    <div class="premium-content">
+                        <h3 class="premium-title">مدة الدبلومة</h3>
+                        <p class="premium-desc">البرنامج الشامل للتدريب العملي</p>
+                        <div class="premium-badge"><i class="fa-solid fa-stopwatch"></i> 7 أسابيع من التدريب مكثف</div>
+                    </div>
+                </div>
+
+                <div class="premium-card reveal reveal-delay-3">
+                    <div class="premium-icon-box"><i class="fa-solid fa-rocket"></i></div>
+                    <div class="premium-content">
+                        <h3 class="premium-title">موعد البداية</h3>
+                        <p class="premium-desc">الدفعة القادمة على وشك البدء</p>
+                        <div class="premium-badge"><i class="fa-regular fa-calendar-days"></i> 26 مارس (يوم الخميس)
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section - Modern Animated -->
+    <section class="section curriculum-section" id="curriculum">
+        <div class="section-header reveal">
+            <h2 class="section-title">المحتوى التعليمي (Data Mastery)</h2>
+            <p class="section-subtitle">مسارات تعليمية متكاملة لضمان احترافك</p>
+        </div>
+
+        <div class="tracks-container">
+
+            <!-- Track 1: Excel -->
+            <div class="track-card reveal">
+                <div class="track-header">
+                    <div class="track-header-left">
+                        <div class="track-number">01</div>
+                        <h3 class="track-title">المسار الأول: Microsoft Excel Professional</h3>
+                    </div>
+                    <i class="fa-solid fa-file-excel track-icon" style="color: #217346;"></i>
+                </div>
+                <div class="track-body">
+                    <ul class="curriculum-list">
+                        <li class="reveal reveal-delay-1"><i class="fa-solid fa-check"></i> <span>Advanced Formulas &
+                                Logic (XLOOKUP, Nested IFs)</span></li>
+                        <li class="reveal reveal-delay-2"><i class="fa-solid fa-check"></i> <span>Power Query for Data
+                                Automation & ETL</span></li>
+                        <li class="reveal reveal-delay-3"><i class="fa-solid fa-check"></i> <span>Dynamic Dashboards &
+                                Data Visualization</span></li>
+                        <li class="reveal reveal-delay-1"><i class="fa-solid fa-check"></i> <span>Data Cleaning &
+                                Transformation Techniques</span></li>
+                        <li class="reveal reveal-delay-2"><i class="fa-solid fa-check"></i> <span>Pivot Tables & Power
+                                Pivot Data Modeling</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Track 2: Power BI -->
+            <div class="track-card reveal reveal-delay-1">
+                <div class="track-header">
+                    <div class="track-header-left">
+                        <div class="track-number">02</div>
+                        <h3 class="track-title">المسار الثاني: Microsoft Power BI Expert</h3>
+                    </div>
+                    <i class="fa-solid fa-chart-column track-icon powerbi-icon" style="color: #F2C811;"></i>
+                </div>
+                <div class="track-body">
+                    <ul class="curriculum-list">
+                        <li class="reveal reveal-delay-1"><i class="fa-solid fa-check"></i> <span>Data Modeling &
+                                Relationship Management</span></li>
+                        <li class="reveal reveal-delay-2"><i class="fa-solid fa-check"></i> <span>DAX Functions (Time
+                                Intelligence & Calculated Measures)</span></li>
+                        <li class="reveal reveal-delay-3"><i class="fa-solid fa-check"></i> <span>Designing Interactive
+                                Reports & Data Storytelling</span></li>
+                        <li class="reveal reveal-delay-1"><i class="fa-solid fa-check"></i> <span>Publishing & Sharing
+                                BI Solutions for Business</span></li>
+                        <li class="reveal reveal-delay-2"><i class="fa-solid fa-check"></i> <span>Connecting Live Data
+                                Sources & Gateways</span></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="logo.png" alt="DataQ Learning" height="60" onerror="this.style.display='none'">
+                DataQ Learning
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 DataQ Learning. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/" class="whatsapp-float" target="_blank" id="whatsapp-btn" title="تواصل معنا عبر واتساب">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar Scrolled Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Reveal Animations Using Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // Beautiful Particle Network Animation on Canvas
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particlesArray;
+
+        function initDisplay() {
+            canvas.width = window.innerWidth;
+            canvas.height = document.getElementById('hero').offsetHeight;
+        }
+
+        class Particle {
+            constructor(x, y, vx, vy, size) {
+                this.x = x;
+                this.y = y;
+                this.vx = vx;
+                this.vy = vy;
+                this.size = size;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Bounce off edges
+                if (this.x < 0 || this.x > canvas.width) this.vx = -this.vx;
+                if (this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            initDisplay();
+            let numParticles = (canvas.width * canvas.height) / 15000; // Density
+            for (let i = 0; i < numParticles; i++) {
+                let size = Math.random() * 2 + 1;
+                let x = Math.random() * canvas.width;
+                let y = Math.random() * canvas.height;
+                let vx = (Math.random() - 0.5) * 1.5;
+                let vy = (Math.random() - 0.5) * 1.5;
+                particlesArray.push(new Particle(x, y, vx, vy, size));
+            }
+        }
+
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+
+                // Draw connecting lines
+                for (let j = i; j < particlesArray.length; j++) {
+                    let dx = particlesArray[i].x - particlesArray[j].x;
+                    let dy = particlesArray[i].y - particlesArray[j].y;
+                    let distance = dx * dx + dy * dy;
+
+                    if (distance < 20000) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.15 - distance / 133333})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
+                        ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // Initialize and handle resize
+        window.addEventListener('resize', () => {
+            initParticles();
+        });
+
+        // Start animation
+        initParticles();
+        animateParticles();
+
+        // 3D Tilt and Spotlight Effect on Premium Cards
+        const premiumCards = document.querySelectorAll('.premium-card');
+        premiumCards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                // Set CSS variables for spotlight effect
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+
+                // Calculate tilt degrees
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -10;
+                const rotateY = ((x - centerX) / centerX) * 10;
+
+                card.style.setProperty('--tilt-x', `${rotateX}deg`);
+                card.style.setProperty('--tilt-y', `${rotateY}deg`);
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.setProperty('--tilt-x', `0deg`);
+                card.style.setProperty('--tilt-y', `0deg`);
+                // Give it a smooth reset feeling by keeping some variables fixed temporarily
+            });
+        });
+    </script>
+</body>
+
+</html>
